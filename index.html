@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshHarvest — Fresh from Nature to Your Table</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- FLOATING BACKGROUND ORBS -->
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">FreshHarvest</span>
+      </a>
+
+      <nav class="navbar__nav" id="navMenu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#products" class="btn btn--primary btn--sm">Shop Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CART SIDEBAR ========== -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar__overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar__panel">
+      <div class="cart-sidebar__header">
+        <h3>Your Cart 🛒</h3>
+        <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+      </div>
+      <div class="cart-sidebar__items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <span>🌱</span>
+          <p>Your cart is empty</p>
+        </div>
+      </div>
+      <div class="cart-sidebar__footer" id="cartFooter">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn btn--primary btn--full">Checkout →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span class="toast-msg" id="toastMsg">Item added to cart!</span>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero__floating-items">
+      <span class="float-item fi-1">🍎</span>
+      <span class="float-item fi-2">🥦</span>
+      <span class="float-item fi-3">🍋</span>
+      <span class="float-item fi-4">🍓</span>
+      <span class="float-item fi-5">🥕</span>
+      <span class="float-item fi-6">🍇</span>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__text reveal">
+        <span class="hero__badge">🌿 100% Organic &amp; Natural</span>
+        <h1 class="hero__headline">
+          Fresh, Healthy<br />
+          <em>and Organic</em>
+        </h1>
+        <p class="hero__sub">
+          Farm-fresh fruits &amp; vegetables delivered straight to your door.
+          Handpicked daily from local farms — no preservatives, no compromise.
+        </p>
+        <div class="hero__ctas">
+          <a href="#products" class="btn btn--primary btn--lg">
+            Shop Now <span>→</span>
+          </a>
+          <a href="#about" class="btn btn--ghost btn--lg">
+            Our Story
+          </a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <strong>500+</strong>
+            <span>Products</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>12K+</strong>
+            <span>Happy Customers</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>Daily</strong>
+            <span>Fresh Delivery</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__image reveal reveal--right">
+        <div class="hero__img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=700&q=80"
+            alt="Fresh fruits and vegetables"
+            loading="eager"
+          />
+          <div class="hero__img-badge">
+            <span>🌱</span>
+            <div>
+              <strong>100% Organic</strong>
+              <small>Certified Farm Fresh</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORIES ========== -->
+  <section class="categories" id="categories">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Browse by Category</span>
+        <h2 class="section-title">What Are You<br /><em>Looking For?</em></h2>
+      </div>
+
+      <div class="categories__grid reveal">
+        <button class="cat-card active" data-filter="all">
+          <span class="cat-icon">🛒</span>
+          <span class="cat-name">All Items</span>
+          <span class="cat-count">20 items</span>
+        </button>
+        <button class="cat-card" data-filter="fruit">
+          <span class="cat-icon">🍎</span>
+          <span class="cat-name">Fruits</span>
+          <span class="cat-count">8 items</span>
+        </button>
+        <button class="cat-card" data-filter="vegetable">
+          <span class="cat-icon">🥦</span>
+          <span class="cat-name">Vegetables</span>
+          <span class="cat-count">8 items</span>
+        </button>
+        <button class="cat-card" data-filter="organic">
+          <span class="cat-icon">🌱</span>
+          <span class="cat-name">Organic Packs</span>
+          <span class="cat-count">4 items</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED PRODUCTS ========== -->
+  <section class="products" id="products">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Farm Fresh Picks</span>
+        <h2 class="section-title">Featured <em>Products</em></h2>
+      </div>
+
+      <div class="products__grid" id="productsGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="why-us" id="about">
+    <div class="section-container">
+      <div class="why-us__inner">
+        <div class="why-us__image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80"
+            alt="Organic farm"
+          />
+          <div class="why-badge">
+            <strong>Est. 2018</strong>
+            <small>Serving Fresh Since</small>
+          </div>
+        </div>
+
+        <div class="why-us__content reveal reveal--right">
+          <span class="section-label">Why Choose FreshHarvest?</span>
+          <h2 class="section-title">More Than Just<br /><em>Groceries</em></h2>
+          <p class="why-us__desc">
+            We partner directly with local farmers to bring you the freshest produce possible. Every item is handpicked, quality-checked, and delivered to your door with love.
+          </p>
+
+          <div class="why-cards">
+            <div class="why-card">
+              <span class="why-icon">🌅</span>
+              <div>
+                <h4>Fresh Daily</h4>
+                <p>Harvested every morning and delivered same-day to preserve maximum freshness.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-icon">🌿</span>
+              <div>
+                <h4>100% Organic</h4>
+                <p>Certified organic — grown without pesticides or synthetic fertilizers.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-icon">🚴</span>
+              <div>
+                <h4>Fast Delivery</h4>
+                <p>Express delivery within 2 hours so your groceries arrive at peak freshness.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-icon">💚</span>
+              <div>
+                <h4>Eco Packaging</h4>
+                <p>Fully biodegradable packaging — good for you and the planet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">What People Say</span>
+        <h2 class="section-title">Real People,<br /><em>Real Results</em></h2>
+      </div>
+
+      <div class="testimonials__grid reveal">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"FreshHarvest has completely changed how my family eats. The produce is so fresh and vibrant — nothing like the supermarket stuff. We subscribe weekly now!"</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="Sarah M." />
+            <div>
+              <strong>Sarah M.</strong>
+              <small>Home Cook &amp; Mom of 3</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card testi-card--featured">
+          <div class="testi-stars">★★★★★</div>
+          <p>"As a chef, quality ingredients are everything. FreshHarvest is my go-to for produce that genuinely elevates my dishes. Delivery is always on time — I'm hooked."</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Marco T." />
+            <div>
+              <strong>Marco T.</strong>
+              <small>Executive Chef</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"I love that everything is organic. I started my health journey six months ago and FreshHarvest makes it so easy to eat clean every single day. Highly recommend!"</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Priya K." />
+            <div>
+              <strong>Priya K.</strong>
+              <small>Wellness Coach</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION ========== -->
+  <section class="cta-section">
+    <div class="cta-section__inner reveal">
+      <div class="cta-floats">
+        <span>🍓</span><span>🥑</span><span>🍊</span><span>🥬</span>
+      </div>
+      <span class="section-label section-label--light">Ready to Get Started?</span>
+      <h2>Start Eating<br /><em>Healthy Today</em></h2>
+      <p>Join over 12,000 customers who choose fresh, organic goodness every day. Your first order gets 20% off!</p>
+      <a href="#products" class="btn btn--white btn--lg">
+        Browse Products <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">We'd Love to<br /><em>Hear From You</em></h2>
+      </div>
+
+      <div class="contact__grid reveal">
+        <div class="contact__info">
+          <div class="contact-item">
+            <span>📍</span>
+            <div>
+              <strong>Visit Us</strong>
+              <p>123 Green Market Lane, Farm District, CA 90210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>📞</span>
+            <div>
+              <strong>Call Us</strong>
+              <p>+1 (800) FRESH-01</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>✉️</span>
+            <div>
+              <strong>Email Us</strong>
+              <p>hello@freshharvest.com</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact__form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="jane@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Send Message 💌</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="navbar__logo">
+          <span class="logo-icon">🌿</span>
+          <span class="logo-text">FreshHarvest</span>
+        </a>
+        <p>Fresh from Nature to Your Table. Bringing the best of local farms directly to your home since 2018.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="Facebook">👍</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Pinterest">📌</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h5>Quick Links</h5>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <div class="footer__col">
+        <h5>Categories</h5>
+        <a href="#">Fresh Fruits</a>
+        <a href="#">Vegetables</a>
+        <a href="#">Organic Packs</a>
+        <a href="#">Seasonal Picks</a>
+      </div>
+
+      <div class="footer__col">
+        <h5>Support</h5>
+        <a href="#">FAQ</a>
+        <a href="#">Delivery Info</a>
+        <a href="#">Returns Policy</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2025 FreshHarvest. All rights reserved. Made with 💚 for a healthier world.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
